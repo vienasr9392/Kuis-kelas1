@@ -35,6 +35,14 @@ h2{font-size:1.25rem;font-weight:900}
 .top{display:flex;justify-content:space-between;align-items:center;font-weight:800;margin-bottom:10px;gap:8px}
 .chip{background:#eaf3ff;color:var(--blue-d);border-radius:999px;padding:5px 12px;font-size:.9rem}
 .chip.time{background:#fff3d6;color:var(--orange-d);min-width:64px;text-align:center}
+.chip.time.notimer{background:#e6f7ec;color:#1f8a4c}
+.timer-pick{margin:4px 0 18px}.timer-pick .tp-label{font-size:.95rem;font-weight:900;color:var(--muted);text-align:center;margin-bottom:8px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg button{font:inherit;font-weight:800;font-size:1rem;padding:12px 8px;border-radius:16px;border:3px solid #d6e4f5;background:#fff;color:var(--muted);cursor:pointer;transition:transform .08s}
+.seg button:active{transform:scale(.97)}
+.seg button.on{background:var(--blue,#4a90e2);border-color:var(--blue-d);color:#fff;box-shadow:0 4px 0 var(--blue-d)}
+.seg button:focus-visible{outline:3px solid var(--orange-d);outline-offset:2px}
+.tp-note{font-size:.85rem;color:var(--muted);text-align:center;margin-top:8px}
 .bar{height:16px;background:#e8eef6;border-radius:999px;overflow:hidden;margin-bottom:18px}
 .fill{height:100%;width:100%;border-radius:999px;background:var(--green);transition:background .3s}
 .fill.mid{background:var(--yellow)}.fill.low{background:var(--red)}
@@ -76,7 +84,8 @@ const examConfig = {
     "Pendidikan Pancasila": { babs: [1, 2],       uts: [1],    uas: [1, 2] },
     "Bahasa Indonesia": { babs: [1, 2, 3, 4], uts: [1, 2], uas: [1, 2, 3, 4] },
     "Akidah Akhlak": { babs: [1, 2, 3,4,5], uts: [1,2,3], uas: [1, 2, 3,4,5] },
-    "Fiqih": { babs: [1, 2], uts: [1], uas: [1, 2] }
+    "Fiqih": { babs: [1, 2], uts: [1], uas: [1, 2] },
+    "Matematika": { babs: [1, 2, 3, 4], uts: [1, 2], uas: [1, 2, 3, 4] }
   },
   2: {}
 };
@@ -689,15 +698,107 @@ const allQuestions = [
 { semester: 1, mapel: "Fiqih", bab: 2, type: "mc", question: "Syahadat pertama disebut syahadat ....", options: ["tauhid", "rasul", "salat"], answer: "tauhid", explanation: "Syahadat pertama berisi persaksian tentang keesaan Allah Swt., sehingga disebut syahadat tauhid." },
 { semester: 1, mapel: "Fiqih", bab: 2, type: "mc", question: "Kalimat syahadat yang kedua berbunyi ....", options: ["أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ", "وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُوْلُ اللّٰهِ", "سُبْحَانَ اللّٰهِ"], answer: "وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُوْلُ اللّٰهِ", explanation: "Syahadat kedua adalah syahadat rasul yang berbunyi 'Wa asyhadu anna Muhammadar rasulullah' (وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُوْلُ اللّٰهِ)." },
 { semester: 1, mapel: "Fiqih", bab: 2, type: "mc", question: "Dua kalimat syahadat disebut juga ....", options: ["syahadat rasul", "syahadat tauhid", "syahadatain"], answer: "syahadatain", explanation: "Gabungan dari dua kalimat syahadat (syahadat tauhid dan syahadat rasul) disebut syahadatain." },
-{ semester: 1, mapel: "Fiqih", bab: 2, type: "mc", question: "Dua kalimat syahadat menjadi tanda bahwa kita adalah ....", options: ["orang islam", "orang malas", "orang sombong"], answer: "orang islam", explanation: "Mengucapkan dua kalimat syahadat merupakan rukun Islam pertama dan menjadi tanda bahwa seseorang telah memeluk agama Islam." }
+{ semester: 1, mapel: "Fiqih", bab: 2, type: "mc", question: "Dua kalimat syahadat menjadi tanda bahwa kita adalah ....", options: ["orang islam", "orang malas", "orang sombong"], answer: "orang islam", explanation: "Mengucapkan dua kalimat syahadat merupakan rukun Islam pertama dan menjadi tanda bahwa seseorang telah memeluk agama Islam." },
+//MATEMATIKA
+{ semester: 1, mapel: "Matematika", bab: 1, type: "mc", question: "Lambang bilangan dari empat adalah ....", options: ["4", "6", "5"], answer: "4", explanation: "Kata bilangan 'empat' ditulis dengan lambang angka 4." },
+{ semester: 1, mapel: "Matematika", bab: 1, type: "mc", question: "Bilangan 5 dibaca ....", options: ["tiga", "lima", "enam"], answer: "lima", explanation: "Lambang bilangan 5 dibaca lima." },
+{ semester: 1, mapel: "Matematika", bab: 1, type: "mc", question: "🚗🚗🚗🚗🚗🚗🚗🚗🚗 Banyak mainan ada ....", options: ["7", "8", "9"], answer: "9", explanation: "Jika dihitung satu per satu, jumlah mobil mainan pada gambar ada 9 buah." },
+{ semester: 1, mapel: "Matematika", bab: 1, type: "mc", question: "🍅🍅🍅🍅 .... 🍅🍅🍅🍅🍅🍅 Kata yang tepat untuk melengkapi titik-titik adalah ....", options: ["lebih sedikit", "lebih banyak", "sama banyak"], answer: "lebih sedikit", explanation: "4 buah di sebelah kiri lebih sedikit dibandingkan 6 buah di sebelah kanan." },
+{ semester: 1, mapel: "Matematika", bab: 1, type: "mc", question: "Perhatikan bilangan berikut! [ 1 ] [ 3 ] [ 8 ] [ 5 ] [ 2 ] Urutan bilangan mulai dari yang terkecil adalah ....", options: ["1, 3, 2, 5, 8", "1, 2, 3, 5, 8", "8, 5, 3, 2, 1"], answer: "1, 2, 3, 5, 8", explanation: "Urutan bilangan dari nilai terkecil hingga terbesar adalah 1, 2, 3, 5, 8." },
+{ semester: 1, mapel: "Matematika", bab: 1, type: "mc", question: "Perhatikan banyak kue berikut! Kue Karin: 🍪🍪🍪 | Kue Lina: 🍪🍪🍪🍪🍪🍪 | Kue Mira: 🍪🍪🍪🍪🍪 Pernyataan yang benar adalah ....", options: ["kue Mira ada 4", "kue Lina yang paling banyak", "kue Mira lebih sedikit daripada kue Karin"], answer: "kue Lina yang paling banyak", explanation: "Kue Lina berjumlah 6 buah, lebih banyak daripada kue Mira (5 buah) dan kue Karin (3 buah)." },
+{ semester: 1, mapel: "Matematika", bab: 1, type: "mc", question: "Pasangan bilangan yang jumlahnya 6 adalah ....", options: ["2 dan 5", "1 dan 7", "3 dan 3"], answer: "3 dan 3", explanation: "3 + 3 = 6, sedangkan 2 + 5 = 7 dan 1 + 7 = 8." },
+{ semester: 1, mapel: "Matematika", bab: 1, type: "mc", question: "Urutan bilangan setelah 3 adalah ....", options: ["2", "4", "5"], answer: "4", explanation: "Dalam urutan membilang maju (1, 2, 3, 4, 5), bilangan tepat setelah 3 adalah 4." },
+{ semester: 1, mapel: "Matematika", bab: 1, type: "mc", question: "Pasangan bilangan: 10 terbagi menjadi 7 dan .... Bilangan yang tepat untuk mengisi titik-titik di atas adalah ....", options: ["2", "3", "4"], answer: "3", explanation: "10 terdiri dari pasangan bilangan 7 dan 3 karena 7 + 3 = 10." },
+{ semester: 1, mapel: "Matematika", bab: 1, type: "mc", question: "✋ Banyak jari pada gambar adalah ....", options: ["4", "5", "6"], answer: "5", explanation: "Pada gambar terlihat seluruh 5 jari tangan terbuka/terangkat." },
+{ semester: 1, mapel: "Matematika", bab: 2, type: "mc", question: "Bentuk penguraian dari 9 yang benar adalah ....", options: ["9 = 7 + 2", "9 = 7 + 3", "9 = 8 + 0"], answer: "9 = 7 + 2", explanation: "Bilangan 9 dapat diuraikan menjadi pasangan bilangan 7 dan 2 karena 7 + 2 = 9." },
+{ semester: 1, mapel: "Matematika", bab: 2, type: "mc", question: "Operasi penjumlahan berikut yang benar adalah ....", options: ["1 + 1 = 2", "1 + 3 = 5", "2 + 6 = 10"], answer: "1 + 1 = 2", explanation: "1 ditambah 1 hasilnya 2, sedangkan 1 + 3 = 4 dan 2 + 6 = 8." },
+{ semester: 1, mapel: "Matematika", bab: 2, type: "mc", question: "Hasil dari 4 + 1 = ....", options: ["1", "5", "6"], answer: "5", explanation: "4 ditambah 1 sama dengan 5." },
+{ semester: 1, mapel: "Matematika", bab: 2, type: "mc", question: "3 + 7 = ....", options: ["10", "9", "8"], answer: "10", explanation: "3 ditambah 7 sama dengan 10." },
+{ semester: 1, mapel: "Matematika", bab: 2, type: "mc", question: "Titi memiliki 6 bola. Ani memiliki 2 bola. Jumlah bola Titi dan Ani adalah ....", options: ["7", "8", "9"], answer: "8", explanation: "Jumlah bola seluruhnya adalah 6 + 2 = 8 bola." },
+{ semester: 1, mapel: "Matematika", bab: 2, type: "mc", question: "3 + 3 = ....", options: ["6", "9", "0"], answer: "6", explanation: "3 ditambah 3 sama dengan 6." },
+{ semester: 1, mapel: "Matematika", bab: 2, type: "mc", question: "Penjumlahan berikut yang hasilnya 5 adalah ....", options: ["1 + 3", "2 + 2", "2 + 3"], answer: "2 + 3", explanation: "2 + 3 = 5, sedangkan 1 + 3 = 4 dan 2 + 2 = 4." },
+{ semester: 1, mapel: "Matematika", bab: 2, type: "mc", question: "Ada 4 burung hinggap di dahan. Datang lagi 2 burung. Sekarang, banyak burung di dahan ada ....", options: ["5", "6", "7"], answer: "6", explanation: "4 burung ditambah 2 burung yang datang menjadi 4 + 2 = 6 burung." },
+{ semester: 1, mapel: "Matematika", bab: 1, type: "mc", question: "Lambang bilangan tujuh adalah ....", options: ["6", "7", "4"], answer: "7", explanation: "Kata bilangan 'tujuh' ditulis dengan lambang angka 7." },
+{ semester: 1, mapel: "Matematika", bab: 1, type: "mc", question: "Bilangan 9 dibaca ....", options: ["enam", "delapan", "sembilan"], answer: "sembilan", explanation: "Lambang bilangan 9 dibaca sembilan." },
+{ semester: 1, mapel: "Matematika", bab: 1, type: "mc", question: "Urutan bilangan berikut yang benar adalah ....", options: ["2 3 4 5 6 7 8 9", "1 2 3 4 5 6 7", "2 1 3 4 5 6 7 8"], answer: "1 2 3 4 5 6 7", explanation: "Urutan bilangan naik yang benar adalah 1, 2, 3, 4, 5, 6, 7." },
+{ semester: 1, mapel: "Matematika", bab: 1, type: "mc", question: "🍬🍬🍬🍬🍬🍬🍬 Banyaknya permen pada gambar ada ....", options: ["6", "7", "8"], answer: "7", explanation: "Jika dihitung satu per satu, jumlah permen pada gambar ada 7 buah." },
+{ semester: 1, mapel: "Matematika", bab: 1, type: "mc", question: "🪑🪑🪑🪑🪑🪑 dan 🪁🪁🪁🪁🪁 Pernyataan yang benar adalah ....", options: ["jumlah kursi lebih banyak dari layang-layang", "jumlah kursi sama banyak dengan layang-layang", "jumlah kursi lebih sedikit dari layang-layang"], answer: "jumlah kursi lebih banyak dari layang-layang", explanation: "Terdapat 6 kursi dan 5 layang-layang, sehingga jumlah kursi (6) lebih banyak daripada layang-layang (5)." },
+{ semester: 1, mapel: "Matematika", bab: 1, type: "mc", question: "Pasangan bilangan yang jumlahnya 4 adalah ....", options: ["1 dan 2", "1 dan 3", "2 dan 3"], answer: "1 dan 3", explanation: "Pasangan bilangan yang jika dijumlahkan sama dengan 4 adalah 1 dan 3 (1 + 3 = 4)." },
+{ semester: 1, mapel: "Matematika", bab: 2, type: "mc", question: "Hasil penjumlahan dari 5 + 4 adalah ....", options: ["7", "8", "9"], answer: "9", explanation: "5 ditambah 4 sama dengan 9." },
+{ semester: 1, mapel: "Matematika", bab: 2, type: "mc", question: "🔵🔵🔵🔵🔵🔵🔵 Jumlah bulatan pada gambar ada ....", options: ["8", "7", "9"], answer: "7", explanation: "Jika dihitung satu per satu, jumlah bulatan pada gambar ada 7 buah." },
+{ semester: 1, mapel: "Matematika", bab: 2, type: "mc", question: "Hasil penjumlahan dari 0 + 7 adalah ....", options: ["0", "7", "8"], answer: "7", explanation: "Setiap bilangan yang dijumlahkan dengan 0 hasilnya adalah bilangan itu sendiri, sehingga 0 + 7 = 7." },
+{ semester: 1, mapel: "Matematika", bab: 2, type: "mc", question: "Berikut yang merupakan operasi penjumlahan berulang adalah ....", options: ["3 + 3 = 4", "3 + 2 = 5", "3 + 3 + 3 = 6"], answer: "3 + 3 + 3 = 6", explanation: "Penjumlahan berulang menjumlahkan bilangan yang sama secara berulang, seperti 3 + 3 + 3." },
+{ semester: 1, mapel: "Matematika", bab: 2, type: "mc", question: "3 dan 2 jika ditambahkan menjadi ....", options: ["dua", "empat", "lima"], answer: "lima", explanation: "3 ditambah 2 sama dengan 5 (lima)." },
+{ semester: 1, mapel: "Matematika", bab: 2, type: "mc", question: "Hasil dari 7 + 2 adalah ....", options: ["9", "8", "6"], answer: "9", explanation: "7 ditambah 2 sama dengan 9." },
+{ semester: 1, mapel: "Matematika", bab: 2, type: "mc", question: "Ada 4 burung di pohon. Datang lagi 2 burung. Jumlah semua burung ada ....", options: ["6", "7", "8"], answer: "6", explanation: "4 burung ditambah 2 burung yang datang menjadi 4 + 2 = 6 burung." },
+{ semester: 1, mapel: "Matematika", bab: 2, type: "mc", question: "Becak adalah kendaraan beroda 3. Di taman ada 2 buah becak. Jumlah semua roda becak di taman ada ....", options: ["3", "6", "9"], answer: "6", explanation: "2 becak masing-masing beroda 3, sehingga jumlah rodanya adalah 3 + 3 = 6 roda." },
+{ semester: 1, mapel: "Matematika", bab: 2, type: "mc", question: "Nina memiliki 5 boneka. Kemudian nenek memberinya 3 boneka lagi. Jumlah boneka Nina sekarang adalah ....", options: ["6", "7", "8"], answer: "8", explanation: "5 boneka ditambah 3 boneka lagi menjadi 5 + 3 = 8 boneka." },
+{ semester: 1, mapel: "Matematika", bab: 3, type: "mc", question: "8 - 3 = ....", options: ["4", "5", "6"], answer: "5", explanation: "8 dikurangi 3 sama dengan 5." },
+{ semester: 1, mapel: "Matematika", bab: 3, type: "mc", question: "8 - 0 = ....", options: ["0", "4", "8"], answer: "8", explanation: "Setiap bilangan yang dikurangi 0 hasilnya adalah bilangan itu sendiri, sehingga 8 - 0 = 8." },
+{ semester: 1, mapel: "Matematika", bab: 3, type: "mc", question: "Intan membeli 5 permen. Intan memberi adiknya 1 permen. Permen Intan tinggal ....", options: ["4", "5", "6"], answer: "4", explanation: "5 permen dikurangi 1 permen yang diberikan kepada adiknya menjadi 5 - 1 = 4 permen." },
+{ semester: 1, mapel: "Matematika", bab: 3, type: "mc", question: "Operasi pengurangan berikut yang hasilnya 4 adalah ....", options: ["7 - 2", "5 - 3", "7 - 3"], answer: "7 - 3", explanation: "7 - 3 = 4, sedangkan 7 - 2 = 5 dan 5 - 3 = 2." },
+{ semester: 1, mapel: "Matematika", bab: 3, type: "mc", question: "Ibu mempunyai 9 butir telur. Lalu pecah 6 butir. Sisa telur ibu ada .... butir.", options: ["5", "3", "4"], answer: "3", explanation: "9 butir telur dikurangi 6 butir yang pecah menyisakan 9 - 6 = 3 butir telur." },
+{ semester: 1, mapel: "Matematika", bab: 3, type: "mc", question: "Ayah mempunyai 4 buah jeruk. Lalu membeli lagi 5 jeruk. Sebanyak 3 buah diberikan kepada ibu. Banyak jeruk ayah sekarang ada ....", options: ["6", "5", "4"], answer: "6", explanation: "Jeruk ayah mula-mula 4 + 5 = 9 buah, lalu diberikan 3 buah kepada ibu sehingga tersisa 9 - 3 = 6 buah." },
+{ semester: 1, mapel: "Matematika", bab: 3, type: "mc", question: "10 - 6 = ....", options: ["3", "4", "5"], answer: "4", explanation: "10 dikurangi 6 sama dengan 4." },
+{ semester: 1, mapel: "Matematika", bab: 3, type: "mc", question: "5 + n = 9. Nilai n adalah ....", options: ["4", "5", "6"], answer: "4", explanation: "Karena 5 + 4 = 9 (atau 9 - 5 = 4), maka nilai n adalah 4." },
+{ semester: 1, mapel: "Matematika", bab: 3, type: "mc", question: "Hubungan penjumlahan dan pengurangan berikut yang benar adalah ....", options: ["2 + 1 = 3, maka 3 - 1 = 2", "3 + 3 = 6, maka 6 - 3 = 0", "2 + 4 = 6, maka 8 - 6 = 2"], answer: "2 + 4 = 6, maka 8 - 6 = 2", explanation: "2 + 4 = 6 dan 8 - 6 = 2 keduanya merupakan persamaan yang benar, sedangkan pada opsi a (3 - 1 = 2) juga benar secara hitungan; sesuai kunci lembar soal adalah opsi c." },
+{ semester: 1, mapel: "Matematika", bab: 3, type: "mc", question: "❤️❤️❤️❤️❤️💔💔 (5 utuh dan 2 terbelah) Operasi hitung yang sesuai gambar adalah ....", options: ["5 + 2 = 7", "5 - 2 = 3", "7 - 2 = 5"], answer: "7 - 2 = 5", explanation: "Mula-mula ada 7 apel lalu dimakan 2 apel, sehingga tersisa 5 apel (7 - 2 = 5)." },
+{ semester: 1, mapel: "Matematika", bab: 4, type: "mc", question: "Berikut ini yang termasuk bentuk segi empat adalah ....", options: ["⬛", "⚫", "🔺"], answer: "⬛", explanation: "Bangun segi empat memiliki 4 sisi dan 4 sudut, seperti yang ditunjukkan oleh simbol ⬛." },
+{ semester: 1, mapel: "Matematika", bab: 4, type: "mc", question: "Contoh benda berbentuk lengkung adalah ....", options: ["bola dan telur", "telur dan bingkai foto", "melon dan lemari"], answer: "bola dan telur", explanation: "Bola dan telur memiliki permukaan/sisi melengkung tanpa sudut." },
+{ semester: 1, mapel: "Matematika", bab: 4, type: "mc", question: "Benda yang berbentuk segitiga adalah .....", options: ["melon", "jendela", "penggaris segitiga"], answer: "penggaris segitiga", explanation: "Penggaris segitiga memiliki 3 sisi dan 3 titik sudut." },
+{ semester: 1, mapel: "Matematika", bab: 4, type: "mc", question: "Benda berikut yang berukuran paling besar adalah ...", options: ["kelereng", "bola kasti", "bola basket"], answer: "bola basket", explanation: "Dibandingkan kelereng dan bola kasti, bola basket memiliki ukuran yang paling besar." },
+{ semester: 1, mapel: "Matematika", bab: 4, type: "mc", question: "Donat, dan onde-onde berbentuk....", options: ["segi empat", "lengkung", "segitiga"], answer: "lengkung", explanation: "Donat dan onde-onde berbentuk bundar/lingkaran sehingga termasuk bentuk lengkung." },
+{ semester: 1, mapel: "Matematika", bab: 4, type: "mc", question: "Bentuk segitiga ditunjukkan oleh ....", options: ["⬛", "⚫", "🔺"], answer: "🔺", explanation: "Simbol 🔺 merupakan bangun datar segitiga yang memiliki 3 sisi dan 3 sudut." },
+{ semester: 1, mapel: "Matematika", bab: 1, type: "mc", question: "Bilangan 6 dibaca ....", options: ["enam", "delapan", "sembilan"], answer: "enam", explanation: "Lambang bilangan 6 dibaca enam." },
+{ semester: 1, mapel: "Matematika", bab: 1, type: "mc", question: "🍊🍊🍊🍊 dan 🌰🌰🌰. Perbandingan banyak benda di atas adalah ....", options: ["lebih banyak", "sama banyak", "lebih sedikit"], answer: "lebih banyak", explanation: "Jumlah benda di sebelah kiri ada 4, sedangkan di sebelah kanan ada 3, sehingga 4 lebih banyak dari 3." },
+{ semester: 1, mapel: "Matematika", bab: 1, type: "mc", question: "Bilangan yang tepat untuk melengkapi urutan bilangan di bawah ini adalah .... 10, 9, 8, ..., 6", options: ["5", "6", "7"], answer: "7", explanation: "Urutan bilangan menurun dari 10 ke 6 adalah 10, 9, 8, 7, 6." },
+{ semester: 1, mapel: "Matematika", bab: 1, type: "mc", question: "🚗🚗🚗 Jumlah mainan ada ....", options: ["1", "2", "3"], answer: "3", explanation: "Jika dihitung satu per satu, jumlah mainan pada gambar ada 3 buah." },
+{ semester: 1, mapel: "Matematika", bab: 2, type: "mc", question: "6 + 3 = ...", options: ["3", "6", "9"], answer: "9", explanation: "6 ditambah 3 sama dengan 9." },
+{ semester: 1, mapel: "Matematika", bab: 2, type: "mc", question: "Ada 4 burung di pohon. Datang lagi 2 burung. Jumlah burung sekarang ada 6. Kalimat matematika yang benar adalah ....", options: ["4 - 2 = 8", "4 + 2 = 6", "4 + 2 = 8"], answer: "4 + 2 = 6", explanation: "4 burung ditambah 2 burung yang datang menjadi 6, sehingga kalimat matematikanya adalah 4 + 2 = 6." },
+{ semester: 1, mapel: "Matematika", bab: 2, type: "mc", question: "Ada 6 anak memakai kaus biru dan putih. Ada 4 anak memakai kaus biru. Sisanya ada ... anak memakai kaus putih.", options: ["2", "3", "4"], answer: "2", explanation: "Dari 6 anak, 4 anak memakai kaus biru sehingga sisanya 6 - 4 = 2 anak memakai kaus putih." },
+{ semester: 1, mapel: "Matematika", bab: 3, type: "mc", question: "❤️💔💔💔💔 (1 utuh dan 4 terbelah dari 5) Operasi pengurangan yang sesuai adalah ....", options: ["5 - 4 = 1", "6 - 4 = 4", "9 - 4 = 5"], answer: "5 - 4 = 1", explanation: "Dari 5 bagian/benda, 4 bagian terbelah/diambil sehingga menyisakan 1 bagian (5 - 4 = 1)." },
+{ semester: 1, mapel: "Matematika", bab: 4, type: "mc", question: "Kelompok benda berikut yang bentuknya segi empat adalah ....", options: ["roda, lemari, bola", "karet, cincin, roda", "jendela, pintu, meja"], answer: "jendela, pintu, meja", explanation: "Permukaan/bentuk umum jendela, pintu, dan meja adalah segi empat." },
+{ semester: 1, mapel: "Matematika", bab: 3, type: "mc", question: "Hasil dari pengurangan 8 - 8 adalah ....", options: ["0", "1", "8"], answer: "0", explanation: "Suatu bilangan jika dikurangi dengan bilangan itu sendiri hasilnya adalah 0, sehingga 8 - 8 = 0." },
+{ semester: 1, mapel: "Matematika", bab: 4, type: "mc", question: "Di bawah ini bentuk lengkung adalah ....", options: ["⬛", "⚫", "🔺"], answer: "⚫", explanation: "Simbol ⚫ berbentuk lingkaran sehingga termasuk bentuk lengkung." },
+{ semester: 1, mapel: "Matematika", bab: 3, type: "mc", question: "Aku di angka 5. Aku melompat tiga langkah ke belakang. Aku sekarang berada di angka ....", options: ["1", "2", "3"], answer: "2", explanation: "Melompat 3 langkah ke belakang dari angka 5 berarti 5 - 3 = 2." },
+{ semester: 1, mapel: "Matematika", bab: 4, type: "mc", question: "Buah semangka utuh berbentuk ....", options: ["segitiga", "segi empat", "lengkung"], answer: "lengkung", explanation: "Buah semangka utuh berbentuk bulat/lonjong sehingga termasuk bentuk lengkung." },
+{ semester: 1, mapel: "Matematika", bab: 2, type: "mc", question: "Hasil dari 5 + 2 = ....", options: ["7", "9", "8"], answer: "7", explanation: "5 ditambah 2 sama dengan 7." },
+{ semester: 1, mapel: "Matematika", bab: 2, type: "mc", question: "Ruli mempunyai 5 apel, dan Ami mempunyai 3 apel. Berapakah jumlah apel milik Ruli dan Ami seluruhnya...", options: ["10", "9", "8"], answer: "8", explanation: "5 apel ditambah 3 apel menjadi 5 + 3 = 8 apel." },
+{ semester: 1, mapel: "Matematika", bab: 2, type: "mc", question: "Farhan berdiri di angka 9, kemudian Farhan melompat 6 langkah ke belakang. sekarang Farhan berdiri di angka...", options: ["3", "4", "5"], answer: "3", explanation: "Melompat 6 langkah ke belakang dari angka 9 berarti 9 - 6 = 3." },
+{ semester: 1, mapel: "Matematika", bab: 2, type: "mc", question: "Hasil dari 7 - 5 adalah...", options: ["1", "2", "3"], answer: "2", explanation: "7 dikurangi 5 sama dengan 2." },
+{ semester: 1, mapel: "Matematika", bab: 2, type: "mc", question: "Kakak membeli 7 buah mangga, 3 buah mangga diberikan kepada ibu. Sisa buah mangga kakak adalah...", options: ["4", "5", "10"], answer: "4", explanation: "7 mangga dikurangi 3 mangga yang diberikan kepada ibu menyisakan 7 - 3 = 4 mangga." },
+{ semester: 1, mapel: "Matematika", bab: 2, type: "mc", question: "Pengurangan yang hasilnya 6 adalah...", options: ["8 - 4", "9 - 4", "10 - 4"], answer: "10 - 4", explanation: "10 - 4 = 6, sedangkan 8 - 4 = 4 dan 9 - 4 = 5." },
+{ semester: 1, mapel: "Matematika", bab: 2, type: "mc", question: "Hubungan penjumlahan dan pengurangan berikut yang benar adalah...", options: ["2 + 1 = 3, maka 3 - 1 = 2", "2 + 4 = 6, maka 8 - 6 = 2", "3 + 3 = 6, maka 6 - 3 = 0"], answer: "2 + 1 = 3, maka 3 - 1 = 2", explanation: "Dari penjumlahan 2 + 1 = 3 diperoleh kebalikan pengurangan 3 - 1 = 2." },
+{ semester: 1, mapel: "Matematika", bab: 2, type: "mc", question: "Sepuluh jeruk diambil lima jeruk maka tinggal...", options: ["lima jeruk", "enam jeruk", "tujuh jeruk"], answer: "lima jeruk", explanation: "10 jeruk dikurangi 5 jeruk sama dengan 5 (lima) jeruk." },
+{ semester: 1, mapel: "Matematika", bab: 2, type: "mc", question: "🍊🍊🍊🍊🍊🍊🍊🍊🍊 - 🍊🍊🍊🍊🍊🍊🍊 = ....", options: ["3 jeruk", "2 jeruk", "1 jeruk"], answer: "2 jeruk", explanation: "9 jeruk dikurangi 7 jeruk sama dengan 2 jeruk." },
+{ semester: 1, mapel: "Matematika", bab: 2, type: "mc", question: "Operasi penjumlahan berikut yang benar adalah ...", options: ["2 + 2 = 5", "3 + 3 = 7", "4 + 4 = 8"], answer: "4 + 4 = 8", explanation: "4 + 4 = 8, sedangkan 2 + 2 = 4 dan 3 + 3 = 6." },
+{ semester: 1, mapel: "Matematika", bab: 1, type: "mc", question: "🥕🥕🥕🥕🥕🥕🥕🥕 Banyak wortel pada gambar adalah...", options: ["9", "8", "7"], answer: "8", explanation: "Jika dihitung satu per satu, jumlah wortel pada gambar ada 8 buah." },
+{ semester: 1, mapel: "Matematika", bab: 1, type: "mc", question: "Bilangan 10 dibaca...", options: ["enam", "lima", "sepuluh"], answer: "sepuluh", explanation: "Lambang bilangan 10 dibaca sepuluh." },
+{ semester: 1, mapel: "Matematika", bab: 1, type: "mc", question: "[ enam ] Lambang dari nama bilangan di atas adalah...", options: ["3", "6", "9"], answer: "6", explanation: "Nama bilangan 'enam' ditulis dengan lambang angka 6." },
+{ semester: 1, mapel: "Matematika", bab: 1, type: "mc", question: "Benda yang banyaknya ada 9 yaitu...", options: ["⭐⭐⭐⭐⭐⭐⭐", "🍭🍭🍭🍭🍭🍭🍭🍭🍭", "🌸🌸🌸🌸🌸🌸🌸🌸"], answer: "🍭🍭🍭🍭🍭🍭🍭🍭🍭", explanation: "Terdapat 9 buah permen lolipop (🍭), sedangkan bintang berjumlah 7 dan bunga berjumlah 8." },
+{ semester: 1, mapel: "Matematika", bab: 1, type: "mc", question: "Perhatikan bilangan berikut! [ 2 | 1 | 7 | 4 | 6 ] Urutan bilangan mulai dari yang terkecil adalah...", options: ["2, 1, 4, 7, 6", "1, 2, 4, 6, 7", "7, 6, 4, 2, 1"], answer: "1, 2, 4, 6, 7", explanation: "Urutan bilangan dari nilai terkecil hingga terbesar adalah 1, 2, 4, 6, 7." },
+{ semester: 1, mapel: "Matematika", bab: 1, type: "mc", question: "Bilangan sebelum 6 adalah...", options: ["7", "4", "5"], answer: "5", explanation: "Dalam urutan bilangan (4, 5, 6), bilangan tepat sebelum 6 adalah 5." },
+{ semester: 1, mapel: "Matematika", bab: 1, type: "mc", question: "Aku merupakan bilangan antara 2 dan 4. Aku adalah bilangan ...", options: ["3", "5", "1"], answer: "3", explanation: "Bilangan yang berada di tengah-tengah antara 2 dan 4 adalah 3." },
+{ semester: 1, mapel: "Matematika", bab: 1, type: "mc", question: "Olivia: 🍎🍎🍎🍎🍎🍎🍎🍎 | Nadya: 🍎🍎🍎🍎🍎. Buah milik Olivia ... buah milik Nadya. Kata yang tepat untuk melengkapi titik-titik adalah...", options: ["lebih sedikit", "lebih banyak", "sama banyak"], answer: "lebih banyak", explanation: "Buah milik Olivia ada 8, sedangkan milik Nadya ada 5, sehingga 8 lebih banyak dari 5." },
+{ semester: 1, mapel: "Matematika", bab: 1, type: "mc", question: "Zahid mempunyai 4 bola, sedangkan Farhan mempunyai 7 bola. Anak yang mempunyai bola lebih sedikit adalah...", options: ["Kevin", "Farhan", "Zahid"], answer: "Zahid", explanation: "Jumlah bola Zahid (4) lebih sedikit dibandingkan bola Farhan (7)." },
+{ semester: 1, mapel: "Matematika", bab: 1, type: "mc", question: "[ 5 meja ] ... [ 5 kursi ] Kata yang tepat untuk melengkapi titik-titik adalah...", options: ["lebih banyak", "sama banyak", "lebih sedikit"], answer: "sama banyak", explanation: "Jumlah meja (5) dan jumlah kursi (5) memiliki banyak yang sama." },
+{ semester: 1, mapel: "Matematika", bab: 1, type: "mc", question: "Perhatikan bilangan berikut! [ 1 | 2 | 3 | ... | 5 ] Bilangan yang tepat untuk melengkapi titik-titik di atas adalah...", options: ["4", "3", "5"], answer: "4", explanation: "Urutan bilangan setelah 3 dan sebelum 5 adalah 4." },
+{ semester: 1, mapel: "Matematika", bab: 1, type: "mc", question: "🖐️✌️ Jumlah jari pada gambar di samping ada...", options: ["7", "5", "6"], answer: "7", explanation: "Tangan pertama menunjukkan 5 jari dan tangan kedua menunjukkan 2 jari, sehingga jumlah seluruhnya adalah 5 + 2 = 7 jari." },
+{ semester: 1, mapel: "Matematika", bab: 1, type: "mc", question: "Perhatikan bilangan berikut! [ 10 | 9 | 8 | ... | 6 ] Bilangan yang tepat untuk melengkapi titik-titik di atas adalah...", options: ["7", "8", "6"], answer: "7", explanation: "Urutan bilangan menurun dari 10 ke 6 adalah 10, 9, 8, 7, 6." },
+{ semester: 1, mapel: "Matematika", bab: 1, type: "mc", question: "Kotak huruf: [ a ] [ b ] [ c ] [ d ] [ e ] [ f ] [ g ] Huruf f terletak pada urutan ke...", options: ["5", "6", "7"], answer: "6", explanation: "Jika dihitung dari huruf a (1), b (2), c (3), d (4), e (5), maka huruf f berada di urutan ke-6." },
+{ semester: 1, mapel: "Matematika", bab: 1, type: "mc", question: "Buah dalam keranjang: 🍍🍍, 🍎🍎🍎, 🍐🍐🍐. Buah yang paling sedikit adalah buah...", options: ["apel", "pear", "nanas"], answer: "nanas", explanation: "Jumlah buah nanas hanya ada 2 buah, lebih sedikit dibandingkan buah apel (3) dan buah pear (3)." },
 ];
 
 /* ===== LOGIKA GAME ===== */
 const QUESTIONS_PER_SESSION = 20;
 // Durasi per soal (detik) ditentukan oleh mapel soal: Matematika = 45, lainnya = 35 (tidak peka huruf besar/kecil)
 const timeLimitFor = q => String((q && q.mapel) || '').trim().toLowerCase() === 'matematika' ? 45 : 35;
+/* Mode timer: 'on' (default) = pakai timer, 'off' = tanpa timer. Disimpan di localStorage. */
+const TIMER_KEY = 'kuis-kelas1:timerMode';
+function loadTimerMode(){ try{ return localStorage.getItem(TIMER_KEY) === 'off' ? 'off' : 'on'; }catch(e){ return 'on'; } }
+function saveTimerMode(m){ try{ localStorage.setItem(TIMER_KEY, m); }catch(e){ /* penyimpanan tidak tersedia: pilihan berlaku selama halaman terbuka */ } }
 const app = document.getElementById('app');
-const S = { semester:null, mapel:null, mode:null, bab:null, list:[], i:0, correct:0, wrong:0, timer:null, answered:false };
+const S = { semester:null, mapel:null, mode:null, bab:null, list:[], i:0, correct:0, wrong:0, timer:null, answered:false, timerMode: loadTimerMode() };
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const modeName = (m, b) => m === 'bab' ? 'Bab ' + b : m.toUpperCase();
@@ -724,7 +825,21 @@ function screenSemester(){
     const info = semInfo(sem), ok = info.soal > 0;
     return `<button class="btn ${['green','orange'][i % 2]}" data-sem="${sem}" ${ok ? '' : 'disabled'}>Semester ${sem}<small>${ok ? info.mapel + ' mata pelajaran · ' + info.soal + ' soal tersedia' : 'Segera hadir'}</small></button>`;
   }).join('');
-  show(`<div class="center"><div class="emoji">🎓</div><h1>kumpulan soal kelas 1</h1><p class="sub">Pilih semester untuk mulai berlatih!</p></div><div class="stack">${btns}</div>`);
+  show(`<div class="center"><div class="emoji">🎓</div><h1>kumpulan soal kelas 1</h1><p class="sub">Pilih semester untuk mulai berlatih!</p></div>
+    <div class="timer-pick"><div class="tp-label">Mode Timer</div>
+      <div class="seg" role="group" aria-label="Mode timer">
+        <button type="button" data-tm="on" class="${S.timerMode === 'on' ? 'on' : ''}" aria-pressed="${S.timerMode === 'on'}">⏱ Pakai Timer</button>
+        <button type="button" data-tm="off" class="${S.timerMode === 'off' ? 'on' : ''}" aria-pressed="${S.timerMode === 'off'}">∞ Tanpa Timer</button>
+      </div>
+      <div class="tp-note" id="tpnote"></div></div>
+    <div class="stack">${btns}</div>`);
+  const note = () => { document.getElementById('tpnote').textContent = S.timerMode === 'on' ? 'Matematika 45 detik, mapel lain 35 detik per soal.' : 'Santai saja, tidak ada batas waktu per soal.'; };
+  note();
+  app.querySelectorAll('[data-tm]').forEach(b => b.onclick = () => {
+    S.timerMode = b.dataset.tm; saveTimerMode(S.timerMode);
+    app.querySelectorAll('[data-tm]').forEach(x => { const on = x.dataset.tm === S.timerMode; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+    note();
+  });
   app.querySelectorAll('[data-sem]').forEach(b => b.onclick = () => { S.semester = Number(b.dataset.sem); screenMapel(); });
 }
 
@@ -771,15 +886,17 @@ function screenQuestion(){
   stopTimer();
   S.answered = false;
   const q = S.list[S.i];
+  const useTimer = S.timerMode !== 'off';
   const limit = timeLimitFor(q);
   const opts = q.type === 'tf' ? q.options.slice() : shuffle(q.options);
   const optHtml = opts.map(o => `<button class="opt" data-val="${esc(o)}">${esc(o)}</button>`).join('');
-  show(`<div class="top"><span class="chip">${esc(S.mapel)} · ${modeName(S.mode, S.bab)}</span><span class="chip">Soal ${S.i + 1}/${S.list.length}</span><span class="chip time" id="tl">${limit}</span></div>
-    <div class="bar"><div class="fill" id="fill"></div></div>
+  show(`<div class="top"><span class="chip">${esc(S.mapel)} · ${modeName(S.mode, S.bab)}</span><span class="chip">Soal ${S.i + 1}/${S.list.length}</span>${useTimer ? `<span class="chip time" id="tl">${limit}</span>` : `<span class="chip time notimer" id="tl">Tanpa Timer</span>`}</div>
+    ${useTimer ? '<div class="bar"><div class="fill" id="fill"></div></div>' : ''}
     <div class="q">${esc(q.question)}</div>
     <div class="${q.type === 'tf' ? 'tf' : 'stack'}" id="opts">${optHtml}</div>
     <div id="fb"></div>`);
   app.querySelectorAll('.opt').forEach(b => b.onclick = () => answer(b.dataset.val));
+  if(!useTimer) return; // tanpa timer: tidak ada hitung mundur & tidak ada batas waktu
   const end = Date.now() + limit * 1000;
   S.timer = setInterval(() => {
     const left = Math.max(0, end - Date.now()), r = left / (limit * 1000);
